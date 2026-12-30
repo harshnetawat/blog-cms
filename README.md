@@ -2,7 +2,7 @@
 
 A public developer journal with private drafts, publishing, editing and deletion. Server-side queries check authorship or administrator permissions. Demo posts stay inside each visitor’s workspace.
 
-[Local preview](http://localhost:3003) · Public deployment pending verification
+[Local preview](http://localhost:3003) · [Live site](https://harshnetawat-margin.vercel.app)
 
 ![Desktop view](screenshots/1440.png)
 
@@ -22,4 +22,3 @@ Use Node.js 24, npm, Git and a dedicated PostgreSQL database. Next.js App Router
 Create a dedicated Neon project and use its direct SSL URL for migrations. Import the repository in Vercel with the Next.js preset. Set the same environment variables for production with the actual HTTPS origin, a unique secret where applicable and a Neon pooled runtime URL. Run migrations with the direct URL from a trusted release environment before deploying. Seed as described above. Keep previews on separate databases. Check the deployed origin, public page, validation and permissions before sharing. Never commit .env.
 
 Demo visitors receive separate accounts with data removed on the next demo request after 24 hours. Reset demo replaces only that visitor’s samples. Login and signup share a database-backed limit of 12 attempts per minute per IP on Vercel. Local requests share a single bucket. For an administrator, verify the account owner independently and set admin=true on their exact non-demo User row using Prisma Studio. Never enable admin from a client form.
-
